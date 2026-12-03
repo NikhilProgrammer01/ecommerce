@@ -1,76 +1,76 @@
 ---
 id: home-page
-task: Figma 87:622 (Home Page) + api/home-page-apis.md
+task: Figma 87:622 (Home Page) sections 1–6 + api/home-page-apis.md
 branch: feat/home-page
 status: draft
 unlocks: []
 supersedes: []
 ---
-# Plan: Home page with mock APIs (mobile responsive)
+# Plan: Home page, sections 1–6, with mock APIs (mobile responsive)
 
 ## 1. User story
-As a shopper, I want a home page that shows the store's banners, products, categories and blog, so that I can browse and find something to buy. It must work on phones as well as desktops.
+As a shopper, I want the top of the home page (top bar, navigation, hero, Featured Products, Latest Products, What Shopex Offer) to work on my phone and desktop, so that I can start browsing the store.
 
 ## 2. Journey
-Happy path: Open `/` → top bar, nav, hero slider, Featured Products, Latest Products (tabs), What Shopex Offer, Unique Features, Trending, Discount Item (tabs), Top Categories, Newsletter, brands, Latest Blog, footer all show with mock data → switching a Latest Products or Discount Item tab loads that tab's items → subscribing to the newsletter with a valid email shows a success message.
+Happy path: Open `/` → top bar (email, phone, language, currency, Login, Wishlist, cart) → nav (Hekto logo, menu, search) → hero slider → Featured Products (4 cards) → Latest Products (tabs + 6 cards) → What Shopex Offer (4 cards). Clicking another Latest Products tab loads that tab's products. Clicking a hero dot shows that slide. Typing in search shows suggestions.
 Unhappy paths:
-- A section's API fails → that section shows an error message with a Retry button; the rest of the page still works.
-- Slow API → each section shows a loading placeholder.
-- Newsletter: invalid email → inline error; already subscribed (409) → "This email is already subscribed".
-- Phone width (≈390px) → nav collapses into a menu button, grids drop to 1–2 columns, nothing scrolls sideways.
+- A section's API fails → that section shows "Couldn't load …" with a Retry button; other sections still show.
+- Slow API → each section shows a loading placeholder of the same size.
+- Search with no matches → "No results".
+- Phone width (390px) → menu collapses behind a menu button, grids drop to 1–2 columns, no sideways scrolling.
 
 ## 3. Docs I read
 - docs/INDEX.md, docs/journeys/counter.md, docs/journeys/example.md, docs/components.md (empty), docs/glossary.md
-- api/home-page-apis.md (from the human; 16 section endpoints + optional `GET /home`)
-- design/figma/home-page/spec.md (Figma MCP; sections 1–6 fully read, 7–15 blocked by the Figma Starter plan limit)
+- api/home-page-apis.md §1–6 (the endpoints these sections use)
+- design/figma/home-page/spec.md §1–6 (Figma MCP, all values for these sections)
 
 ## 4. Reuse
-Searched for: components in `docs/components.md`, `src/`. Found: nothing (the app is only the counter starter).
-New (and why): everything below; there is no UI kit yet. Shared `ProductCard`, `SectionHeading`, `Tabs`, `SliderDots`, `SectionState` (loading/error) because 4+ sections use each.
+Searched for: components in `docs/components.md` and `src/`. Found: nothing (only the counter starter).
+New (and why): all of it, there is no UI yet. Shared pieces used by 2+ sections: `SectionHeading`, `ProductCard` (featured variant + latest variant), `SliderDots`, `SectionState` (loading / error + Retry), `Icon` (wraps the saved SVGs).
 
 ## 5. Who else is affected
-- `counter` (paths `src/App.jsx`): the home page replaces the "Click me" counter. Its journey + test are removed (not locked).
-- `example` (locked; test only checks the page body is visible): still passes, no change.
+- `counter` (paths `src/App.jsx`): removed, as you approved.
+- `example` (locked, test only checks the page body is visible): still passes, no change.
 
 ## 6. Conflicts / pushback
-- **Conflict: old vs new.** Old: the home screen is a "Click me" counter (`counter` journey). New: the home screen is the Figma home page. Plan: remove the counter (journey doc, test, INDEX row). Needs your OK.
-- **Figma limit.** The Figma MCP call limit on the Starter plan ran out after 6 of 15 sections. Rules say no guessing from images, so sections 7–15 need a choice (question 1).
+- Old: the home screen is the "Click me" counter. New: the home screen is the Figma home page. **You chose: remove the counter.** Recorded as decision 0001.
 
 ## 7. Assumptions + questions
-Questions (block the build):
-1. Sections 7–15 (Unique Features, Trending, Discount Item, Promo banners, Top Categories, Newsletter, Brands, Blog, Footer) and the 4 service icons couldn't be read from Figma. Choose one:
-   a. Build them now from the API doc + the tokens already read (colours, fonts, card shadow), layout from Figma metadata sizes, using API placeholder images; mark them "to match Figma" and polish in a follow-up when Figma calls are available. **(recommended)**
-   b. Build only sections 1–6 now; the rest in a second PR after the Figma limit resets or a Dev seat is added.
-   c. Wait until Figma is available again before starting.
-2. OK to remove the "Click me" counter and its journey (see Conflict)?
-
-Assumptions (tell me if any are wrong):
-- Mock layer: `src/api/` has one function per endpoint in the API doc (same paths, params and response envelope). Mocks return the doc's JSON after a short delay. Set `VITE_API_BASE_URL` (e.g. `https://api.hekto.com/api/v1`) to call the real backend instead; no component changes needed. `GET /home` aggregate is mocked too and used for first paint; tabs call their own endpoints.
-- Images: mocks use the Figma assets saved in the repo where Figma has them (hero, product chairs); other sections use the doc's `picsum.photos` / `placehold.co` URLs.
-- Styling: plain CSS with CSS variables for the Figma tokens; no Tailwind, no UI library. Fonts Josefin Sans + Lato self-hosted via `@fontsource` packages.
-- Breakpoints: desktop container 1170px; ≤1024px tablet (2–3 columns); ≤640px phone (1–2 columns, hamburger nav, hero image stacks under the text).
-- Interactive: hero slider (dots + auto-advance off), Latest Products tabs, Discount Item tabs, newsletter form, search box with typeahead from `GET /search/suggestions`, cart/wishlist badges from `GET /cart/summary` (guest). Nav links point to the paths in the menu API; those pages don't exist yet (no router added).
-- Product card hover states (blue card, View Details, icons) from Figma are desktop hover only; on phones the icons are always visible on Featured cards.
+No open questions. Assumptions (tell me if any are wrong):
+- **Scope:** sections 1–6 only. Sections 7–15 (Unique Features, Trending, Discount Item, promo banners, Top Categories, newsletter, brands, blog, footer) come in a second PR after the Figma limit resets.
+- **Service icons (section 6):** their Figma icons weren't read before the limit. The cards use the `icon` URL from the mock API (the doc's `placehold.co` placeholders) until the next PR swaps in the Figma icons.
+- **Mock layer:** `src/api/` has one function per endpoint, same paths, params and `{ success, message, data }` envelope as the doc: `GET /config/announcement-bar`, `GET /navigation/menu`, `GET /search/suggestions`, `GET /cart/summary`, `GET /home/hero-banners`, `GET /products/featured`, `GET /products/latest`, `GET /home/services`. Mocks return the doc's data after a short delay. Setting `VITE_API_BASE_URL` switches every call to the real backend; components don't change. The `GET /home` aggregate waits for the next PR.
+- **Images:** mocks point at the Figma assets saved in the repo (hero sofa and lamp, product chairs) instead of `picsum.photos`, so the page matches the design and works offline. Same field names, so real API URLs drop straight in.
+- **Styling:** plain CSS with CSS variables for the Figma tokens. No Tailwind, no UI library. Fonts Josefin Sans + Lato via `@fontsource` packages.
+- **Breakpoints:** desktop container 1170px (as in Figma). ≤1024px: cards 2–3 per row, hero image shrinks. ≤640px: top bar shows only icons + key links, hamburger menu, hero image stacks under the text, Featured 2 per row, Latest 1–2 per row, services 1 per row.
+- **Hover states:** the Figma hover look (blue Featured card, "View Details", cart/heart/zoom icons, "Sale" badge on Latest) shows on hover and keyboard focus. On touch screens the icons stay visible.
+- **Links:** menu, Login, Wishlist and "Shop Now" use the URLs from the API. Those pages don't exist yet, and no router is added in this PR.
+- **Error testing:** a `?mockFail=<section>` query param makes one mock fail, only when mocks are on. Used by the journey test for the Retry path.
 
 ## 8. Files I'll touch
-- `src/App.jsx`, `src/main.jsx`, `index.html`
-- `src/styles/**` (tokens, base, responsive)
+- `index.html`, `src/main.jsx`, `src/App.jsx`
+- `src/styles/**` (tokens, base, layout)
 - `src/api/**` (client, endpoints, mock data)
-- `src/components/**` (one folder per section + shared components)
-- `src/assets/**` (assets copied from `design/figma/home-page/assets/`)
+- `src/components/**` (TopBar, NavBar, Hero, FeaturedProducts, LatestProducts, Services, shared pieces)
+- `src/assets/**` (copied from `design/figma/home-page/assets/`)
 - `package.json`, `package-lock.json` (`@fontsource/josefin-sans`, `@fontsource/lato`)
-- `e2e/web/home.journey.spec.ts` (new), remove `e2e/web/counter.journey.spec.ts`
-- `docs/journeys/home.md` (new), remove `docs/journeys/counter.md`, `docs/INDEX.md`, `docs/components.md` (regenerated), `docs/decisions/0001-mock-api-layer.md`
 - `.env.example` (`VITE_API_BASE_URL=`)
-- `design/figma/home-page/**`, `api/home-page-apis.md`
+- `e2e/web/home.journey.spec.ts` (new); delete `e2e/web/counter.journey.spec.ts`
+- `docs/journeys/home.md` (new); delete `docs/journeys/counter.md`; `docs/INDEX.md`; `docs/components.md` (regenerated)
+- `docs/decisions/0001-home-page-replaces-counter.md`, `docs/decisions/0002-mock-api-layer.md`
+- `docs/plans/home-page.md`, `.phoneship/active-plan`
 
 ## 9. Proof plan
-Web: `e2e/web/home.journey.spec.ts` on the Pixel 7 project (phone) — happy path walks every section and switches both tabs; unhappy paths: newsletter invalid email, newsletter already subscribed, one section API failing shows Retry (mock failure toggled by a query param `?mockFail=<section>` in dev/preview builds only). One extra desktop-width check for the nav and grids. CI posts before/after screenshots + GIFs.
+Web: `e2e/web/home.journey.spec.ts` on the phone project (Pixel 7):
+- happy: every section 1–6 shows its mock content; switching to "Best Seller" changes the products; hero dot 2 shows slide 2; search "chair" shows suggestions; no sideways scroll.
+- unhappy: `?mockFail=featured` shows the error and Retry brings the cards back; search with no matches shows "No results".
+- desktop check (1280px): menu links visible, Featured shows 4 per row.
+CI (`phoneship-verify`) posts before/after screenshots + GIFs on the PR.
 Android: n/a (web only).
 
 ## 10. Decisions to record
-- 0001 — Mock API layer: frontend talks to `src/api/` functions that match api/home-page-apis.md; mocks until `VITE_API_BASE_URL` is set.
-- (If you choose 1a) 0002 — Sections 7–15 built without Figma values; follow-up to match Figma.
+- 0001 — The home page replaces the "Click me" counter (human approved).
+- 0002 — Mock API layer in `src/api/`, matching api/home-page-apis.md; mocks until `VITE_API_BASE_URL` is set.
 
 ## Removing WHY code
 None.
