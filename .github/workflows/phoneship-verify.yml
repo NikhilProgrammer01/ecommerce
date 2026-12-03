@@ -1,0 +1,187 @@
+# PhoneShip: verify every PR on a running app and post before/after evidence.
+# Settings live in phoneship.config.json. You normally don't edit this file,
+# except the "EDIT: secrets" block if your tests need API keys or URLs.
+name: phoneship-verify
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, labeled, edited, ready_for_review]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: phoneship-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+env:
+  BASE_SHA: ${{ github.event.pull_request.base.sha }}
+  HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+  # EDIT: secrets — pass what your app and tests need, for example:
+  # API_BASE_URL: ${{ secrets.STAGING_API_URL }}
+  # TEST_USER_EMAIL: ${{ secrets.TEST_USER_EMAIL }}
+  # TEST_USER_PASSWORD: ${{ secrets.TEST_USER_PASSWORD }}
+
+jobs:
+  config:
+    runs-on: ubuntu-latest
+    outputs:
+      node: ${{ steps.c.outputs.node }}
+      web: ${{ steps.c.outputs.web }}
+      android: ${{ steps.c.outputs.android }}
+      android_api: ${{ steps.c.outputs.android_api }}
+      java: ${{ steps.c.outputs.java }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: c
+        run: node scripts/phoneship/config-outputs.mjs >> "$GITHUB_OUTPUT"
+
+  guards:
+    needs: config
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ needs.config.outputs.node }}
+      - name: Journey lock, WHY, scope, glossary
+        run: node scripts/phoneship/guards.mjs
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: phoneship-guards
+          path: .phoneship-out/
+          if-no-files-found: ignore
+
+  static:
+    needs: config
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ needs.config.outputs.node }}
+      - run: node scripts/phoneship/run.mjs install
+      - run: node scripts/phoneship/run.mjs checks.lint
+      - run: node scripts/phoneship/run.mjs checks.typecheck
+      - run: node scripts/phoneship/run.mjs checks.unit
+      - run: node scripts/phoneship/lint-baseline.mjs
+      - name: Components list up to date
+        continue-on-error: true
+        run: node scripts/phoneship/components.mjs --check
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: phoneship-static
+          path: .phoneship-out/
+          if-no-files-found: ignore
+
+  web_proof:
+    needs: [config, guards]
+    if: needs.config.outputs.web == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ needs.config.outputs.node }}
+      - run: node scripts/phoneship/run.mjs install
+      - run: npx playwright install --with-deps chromium
+      - run: node scripts/phoneship/run.mjs web.build
+      - name: After (this PR)
+        run: node scripts/phoneship/run.mjs web.e2e
+        env:
+          PHONESHIP_OUT: ${{ github.workspace }}/evidence/after/web
+      - name: Before (base commit, same tests)
+        if: always()
+        run: bash scripts/phoneship/before-web.sh
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: evidence-web
+          path: evidence/
+          if-no-files-found: ignore
+          retention-days: 14
+
+  android_proof:
+    needs: [config, guards]
+    if: needs.config.outputs.android == 'true' && contains(github.event.pull_request.labels.*.name, 'ready-for-proof')
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ needs.config.outputs.node }}
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: ${{ needs.config.outputs.java }}
+      - uses: gradle/actions/setup-gradle@v4
+      - run: node scripts/phoneship/run.mjs install
+      - run: node scripts/phoneship/run.mjs android.build
+      - name: Enable KVM (hardware acceleration for the emulator)
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+      - name: Install Maestro
+        run: |
+          curl -fsSL "https://get.maestro.mobile.dev" | bash
+          echo "$HOME/.maestro/bin" >> "$GITHUB_PATH"
+      - name: Walk journeys on an Android emulator
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: ${{ needs.config.outputs.android_api }}
+          arch: x86_64
+          target: google_apis
+          disable-animations: true
+          script: bash scripts/phoneship/android-run.sh evidence/after/android
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: evidence-android
+          path: evidence/
+          if-no-files-found: ignore
+          retention-days: 14
+
+  evidence:
+    needs: [config, guards, static, web_proof, android_proof]
+    if: always()
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write        # push screenshots/GIFs to the pr-media branch
+      pull-requests: write   # post the evidence comment
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ needs.config.outputs.node }}
+      - uses: actions/download-artifact@v4
+        with:
+          path: artifacts
+      - name: Install ffmpeg (video → GIF)
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+      - name: Post before/after evidence on the PR
+        run: node scripts/phoneship/evidence.mjs
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+          REPO: ${{ github.repository }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+          RESULT_GUARDS: ${{ needs.guards.result }}
+          RESULT_STATIC: ${{ needs.static.result }}
+          RESULT_WEB: ${{ needs.web_proof.result }}
+          RESULT_ANDROID: ${{ needs.android_proof.result }}
+      - name: Final verdict
+        if: needs.guards.result != 'success' || needs.static.result != 'success' || needs.web_proof.result == 'failure' || needs.android_proof.result == 'failure'
+        run: |
+          echo "PhoneShip: not ready. See the evidence comment on the PR."
+          exit 1

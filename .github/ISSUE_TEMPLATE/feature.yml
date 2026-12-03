@@ -1,0 +1,30 @@
+name: Feature / new screens
+description: Something new to build
+labels: [feature]
+body:
+  - type: textarea
+    id: story
+    attributes:
+      label: What should the user be able to do?
+      placeholder: As a customer, I want to see my past orders, so that I can reorder.
+    validations:
+      required: true
+  - type: textarea
+    id: figma
+    attributes:
+      label: Figma links (full links, one per line) and what each screen is
+      placeholder: |
+        https://www.figma.com/design/<file>/<name>?node-id=12-345 — Order history list
+  - type: textarea
+    id: entry
+    attributes:
+      label: When and where does it show? (entry points)
+      placeholder: From the profile tab and from the order-success screen.
+  - type: textarea
+    id: api
+    attributes:
+      label: APIs (attach the Postman collection, or link it)
+  - type: textarea
+    id: notes
+    attributes:
+      label: Anything else (empty states, errors, edge cases)
