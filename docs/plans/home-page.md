@@ -2,7 +2,7 @@
 id: home-page
 task: Figma 87:622 (Home Page) sections 1–6 + api/home-page-apis.md
 branch: feat/home-page
-status: draft
+status: approved
 unlocks: []
 supersedes: []
 ---
