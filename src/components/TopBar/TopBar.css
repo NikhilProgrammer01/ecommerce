@@ -1,0 +1,126 @@
+/* Figma 79:1232: 44px violet bar, Josefin Sans 600 16 #F1F1F1 */
+.topbar {
+  background: var(--violet);
+  color: var(--topbar-text);
+  font-family: var(--font-heading);
+  font-weight: 600;
+  font-size: 16px;
+  line-height: 1;
+}
+
+.topbar__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: 44px;
+}
+
+.topbar__contact,
+.topbar__actions {
+  display: flex;
+  align-items: center;
+}
+
+.topbar__contact {
+  gap: 48px;
+}
+
+.topbar__actions {
+  gap: 24px;
+}
+
+.topbar__item {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 32px;
+  white-space: nowrap;
+}
+
+.topbar__icon {
+  position: relative;
+  display: inline-flex;
+}
+
+.topbar__count {
+  position: absolute;
+  top: -7px;
+  right: -9px;
+  min-width: 16px;
+  height: 16px;
+  padding: 0 4px;
+  border-radius: 8px;
+  background: var(--pink);
+  color: var(--white);
+  font-family: var(--font-body);
+  font-weight: 700;
+  font-size: 10px;
+  line-height: 16px;
+  text-align: center;
+}
+
+.topbar__count--error {
+  background: var(--white);
+  color: var(--pink);
+}
+
+.topbar__picker select {
+  appearance: none;
+  border: 0;
+  padding: 4px 18px 4px 0;
+  background: transparent url('../../assets/chevron-down-white.svg') no-repeat right center / 12px 7px;
+  color: var(--topbar-text);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.topbar__picker option {
+  color: var(--text);
+}
+
+.topbar__error {
+  margin: 0;
+  font-weight: 400;
+}
+
+.topbar__error button {
+  margin-left: 8px;
+  border: 1px solid currentColor;
+  background: transparent;
+  padding: 2px 10px;
+}
+
+@media (max-width: 1024px) {
+  .topbar__contact {
+    gap: 24px;
+  }
+}
+
+@media (max-width: 860px) {
+  .topbar__hide-phone {
+    display: none;
+  }
+
+  .topbar__contact {
+    gap: 16px;
+  }
+}
+
+@media (max-width: 640px) {
+  .topbar {
+    font-size: 14px;
+  }
+
+  .topbar__inner {
+    gap: 8px;
+  }
+
+  .topbar__contact {
+    gap: 12px;
+  }
+
+  .topbar__actions {
+    gap: 14px;
+  }
+}

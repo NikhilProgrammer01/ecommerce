@@ -1,0 +1,73 @@
+/* Figma 79:1154: card 270 × 320, white, token shadow; icon 65 at top 56;
+   title Josefin Sans 600 22; text Lato 700 16 / 25.6, rgba(26,11,91,.3). */
+.services .section-heading {
+  margin-bottom: 55px;
+}
+
+.services__grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 270px));
+  justify-content: space-between;
+  gap: 28px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.services__card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-height: 320px;
+  padding: 56px 26px 32px;
+  background: var(--white);
+  box-shadow: var(--shadow);
+  text-align: center;
+}
+
+.services__icon {
+  width: 65px;
+  height: 65px;
+  object-fit: contain;
+}
+
+.services__title {
+  margin: 27px 0 0;
+  font-family: var(--font-heading);
+  font-weight: 600;
+  font-size: 22px;
+  line-height: 22px;
+  color: var(--text);
+}
+
+.services__text {
+  margin: 20px 0 0;
+  font-family: var(--font-body);
+  font-weight: 700;
+  font-size: 16px;
+  line-height: 25.6px;
+  color: var(--service-text);
+}
+
+@media (max-width: 1024px) {
+  .services__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px;
+  }
+}
+
+@media (max-width: 640px) {
+  .services .section-heading {
+    margin-bottom: 28px;
+  }
+
+  .services__grid {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .services__card {
+    min-height: 0;
+    padding: 32px 24px;
+  }
+}

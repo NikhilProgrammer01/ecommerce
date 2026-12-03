@@ -5,7 +5,7 @@ One line per feature. Agents read this file fully, then open only what the task 
 | Feature | Journey file | Locked | Owner | What it does (one line) |
 |---|---|---|---|---|
 | example | [journeys/example.md](journeys/example.md) | yes | @you | Replace with your first real journey |
-| counter | [journeys/counter.md](journeys/counter.md) | no | @NikhilProgrammer01 | Home screen "Click me" button that counts clicks |
+| home | [journeys/home.md](journeys/home.md) | no | @NikhilProgrammer01 | Home page sections 1–6 (top bar, nav + search, hero, Featured, Latest tabs, services) on mock APIs |
 
 Other memory:
 - Decisions: [decisions/](decisions/) (newest number wins; superseded ones stay for history)
