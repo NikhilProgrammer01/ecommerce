@@ -11,7 +11,7 @@ superseded-by: ""
 
 **Context:** The home page needs the endpoints in `api/home-page-apis.md`, but the backend isn't deployed yet.
 
-**Decision:** Components only call functions in `src/api/endpoints.js` (one per endpoint, same paths, params and `{ success, message, data }` envelope). `src/api/client.js` sends them to `VITE_API_BASE_URL` when it is set; otherwise `src/api/mocks/` answers with the doc's data after a 250ms delay. `?mockFail=<section>` makes one mock call fail, for testing errors.
+**Decision:** Components only call functions in `src/api/endpoints.js` (one per endpoint, same paths, params and `{ success, message, data }` envelope). `src/api/http.js` sends them to `VITE_API_BASE_URL` when it is set; otherwise `src/api/mocks/` answers with the doc's data after a 250ms delay. `?mockFail=<section>` makes one mock call fail, for testing errors.
 
 **Why:** Frontend work can start now, and switching to the real backend is one environment variable with no component changes.
 

@@ -1,5 +1,5 @@
 // One function per endpoint in api/home-page-apis.md. Each returns the response `data`.
-import { request } from './client.js';
+import { request } from './http.js';
 
 /** §1 GET /config/announcement-bar */
 export const getAnnouncementBar = () => request('/config/announcement-bar');

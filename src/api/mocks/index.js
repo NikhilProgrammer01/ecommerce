@@ -2,7 +2,7 @@
 //
 // Testing failures: add ?mockFail=<section> to the page URL (e.g. ?mockFail=featured).
 // The first call to that section's endpoint fails; Retry then succeeds.
-import { ApiError } from '../client.js';
+import { ApiError } from '../http.js';
 import * as data from './data.js';
 
 const DELAY_MS = 250;

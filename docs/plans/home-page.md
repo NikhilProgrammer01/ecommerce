@@ -52,7 +52,7 @@ No open questions. Assumptions (tell me if any are wrong):
 - `src/main.jsx`
 - `src/App.jsx`
 - `src/styles/**` (tokens, base, layout)
-- `src/api/**` (client, endpoints, mock data)
+- `src/api/**` (http, endpoints, mock data)
 - `src/components/**` (TopBar, NavBar, Hero, FeaturedProducts, LatestProducts, Services, shared pieces)
 - `src/assets/**` (copied from `design/figma/home-page/assets/`)
 - `src/hooks/**` (added during the build: `useApi` loading/error hook shared by every section)
