@@ -38,6 +38,15 @@
   white-space: nowrap;
 }
 
+.topbar__theme {
+  display: flex;
+  margin-left: auto;
+}
+
+.topbar__actions + .topbar__theme {
+  margin-left: 0;
+}
+
 .topbar__icon {
   position: relative;
   display: inline-flex;

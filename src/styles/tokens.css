@@ -19,6 +19,20 @@
   --border: #e7e6ef;
   --service-text: rgba(26, 11, 91, 0.3);
 
+  /* Surfaces (change with the theme; --white stays white for text on pink/violet/green) */
+  --page-bg: #ffffff;
+  --surface: #ffffff;
+  --hero-title: #000000;
+  --photo-bg-latest-hover: #ffffff;
+  --line: #eeeffb;
+  --hover-bg: #eeeffb;
+  --error-bg: #fff4f8;
+  --shimmer-a: #eeeffb;
+  --shimmer-b: #f6f7fb;
+  --toggle-track: rgba(255, 255, 255, 0.28);
+
+  color-scheme: light;
+
   --shadow: 0 8px 40px rgba(49, 32, 138, 0.05);
   --shadow-card: 0 0 25px rgba(0, 0, 0, 0.1);
 
@@ -28,6 +42,33 @@
   --container: 1170px;
   --gutter: 24px;
   --section-gap: 120px;
+}
+
+/* Dark theme (docs/decisions/0003-dark-theme.md). Set by index.html / useTheme on <html data-theme>.
+   Brand colours (pink, violet top bar, green) stay the same. Product photo boxes stay light
+   so photos with light backgrounds still look right. */
+:root[data-theme='dark'] {
+  --page-bg: #0d0e2b;
+  --surface: #161838;
+  --hero-bg: #1c1a3d;
+  --text: #eeeffb;
+  --heading: #eeeffb;
+  --nav-text: #eeeffb;
+  --hero-title: #eeeffb;
+  --border: #2a2c55;
+  --line: #2a2c55;
+  --hover-bg: #22244a;
+  --service-text: rgba(238, 239, 251, 0.45);
+  --card-image-bg: #e4e5f1;
+  --card-image-bg-hover: #e4e5f1;
+  --photo-bg-latest-hover: #eeeffb;
+  --error-bg: #2a1630;
+  --shimmer-a: #1c1e40;
+  --shimmer-b: #25274d;
+  --shadow: 0 8px 40px rgba(0, 0, 0, 0.35);
+  --shadow-card: 0 0 25px rgba(0, 0, 0, 0.45);
+
+  color-scheme: dark;
 }
 
 @media (max-width: 1024px) {

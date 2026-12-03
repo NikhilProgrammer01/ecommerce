@@ -40,7 +40,7 @@ export function Hero() {
       data-testid="hero"
       aria-roledescription="carousel"
       aria-label="Promotions"
-      style={slide ? { backgroundColor: slide.backgroundColor } : undefined}
+      style={slide ? { '--slide-bg': slide.backgroundColor } : undefined}
     >
       <img className="hero__lamp" src={lamp} alt="" aria-hidden="true" />
       <img className="hero__dot" src={dot} alt="" aria-hidden="true" />

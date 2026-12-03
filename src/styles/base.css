@@ -12,8 +12,15 @@ body {
   margin: 0;
   font-family: var(--font-body);
   color: var(--text);
-  background: var(--white);
+  background: var(--page-bg);
   overflow-x: hidden;
+  transition: background-color 0.2s, color 0.2s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body {
+    transition: none;
+  }
 }
 
 img {

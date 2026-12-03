@@ -2,7 +2,7 @@
 .navbar {
   position: relative;
   padding: 19px 0;
-  background: var(--white);
+  background: var(--surface);
   z-index: 10;
 }
 
@@ -85,6 +85,7 @@
   font-family: var(--font-body);
   font-size: 16px;
   color: var(--nav-text);
+  background: var(--surface);
 }
 
 .search__input:focus-visible {
@@ -109,7 +110,7 @@
   top: calc(100% + 4px);
   left: 0;
   right: 0;
-  background: var(--white);
+  background: var(--surface);
   box-shadow: var(--shadow-card);
   z-index: 20;
 }
@@ -168,7 +169,7 @@
 
 .search__option:hover a,
 .search__option.is-active a {
-  background: var(--bg-shade);
+  background: var(--hover-bg);
 }
 
 /* ---------- Tablet / phone: menu behind a button ---------- */

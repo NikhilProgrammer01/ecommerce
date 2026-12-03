@@ -27,7 +27,7 @@
 }
 
 .section-state--loading {
-  background: linear-gradient(90deg, var(--bg-shade) 25%, #f6f7fb 50%, var(--bg-shade) 75%);
+  background: linear-gradient(90deg, var(--shimmer-a) 25%, var(--shimmer-b) 50%, var(--shimmer-a) 75%);
   background-size: 200% 100%;
   animation: section-shimmer 1.2s linear infinite;
   border-radius: 4px;
@@ -46,7 +46,7 @@
 }
 
 .section-state--error {
-  background: #fff4f8;
+  background: var(--error-bg);
   border: 1px solid var(--pink-light);
   border-radius: 4px;
   color: var(--text);

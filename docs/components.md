@@ -11,6 +11,7 @@ Search this list before creating a new component.
 | NavBar | `src/components/NavBar/NavBar.jsx` | Section 2 — navigation bar: logo, menu, search (Figma 79:1399). |
 | SearchBox | `src/components/NavBar/SearchBox.jsx` | Nav search box with typeahead from GET /search/suggestions. |
 | Services | `src/components/Services/Services.jsx` | Section 6 — What Shopex Offer: 4 service cards (Figma 79:1596, 79:1154). |
+| ThemeToggle | `src/components/ThemeToggle/ThemeToggle.jsx` | Dark theme switch for the top bar. Saves the choice; first visit follows the device setting. |
 | TopBar | `src/components/TopBar/TopBar.jsx` | Section 1 — top announcement bar (Figma 79:1232). |
 | ProductCard | `src/components/shared/ProductCard.jsx` | Product card. `variant="featured"` (Featured Products) or `"latest"` (Latest Products). |
 | SectionHeading | `src/components/shared/SectionHeading.jsx` | Centred section title (Figma "caption title": Josefin Sans 700 42, #1A0B5B). |
