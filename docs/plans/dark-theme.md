@@ -60,6 +60,7 @@ Assumptions:
 - `src/components/TopBar/**` (switch placement)
 - `src/components/ThemeToggle/**` (new)
 - `src/components/Hero/Hero.css`
+- `src/components/Hero/Hero.jsx` (added during the build: slide colour passed as a CSS variable so dark mode can override it)
 - `src/components/Services/Services.css`
 - `src/components/shared/shared.css`
 - `src/components/shared/ProductCard.css`
