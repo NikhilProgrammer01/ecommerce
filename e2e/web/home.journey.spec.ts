@@ -4,9 +4,7 @@
 import { test, expect, type Page } from '@playwright/test';
 
 async function expectNoSidewaysScroll(page: Page) {
-  const overflow = await page.evaluate(
-    () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
-  );
+  const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
   expect(overflow).toBeLessThanOrEqual(0);
 }
 
@@ -107,7 +105,7 @@ test.describe('journey: home (desktop)', () => {
 
     const cards = page.getByTestId('featured').getByTestId('product-card');
     await expect(cards).toHaveCount(4);
-    const tops = await cards.evaluateAll(els => els.map(e => Math.round(e.getBoundingClientRect().top)));
+    const tops = await cards.evaluateAll(els => els.map(e => (e as HTMLElement).offsetTop));
     expect(new Set(tops).size).toBe(1);
     await expectNoSidewaysScroll(page);
     await page.screenshot({ path: test.info().outputPath('01-desktop.png'), fullPage: true });

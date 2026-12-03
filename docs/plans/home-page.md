@@ -48,17 +48,29 @@ No open questions. Assumptions (tell me if any are wrong):
 - **Error testing:** a `?mockFail=<section>` query param makes one mock fail, only when mocks are on. Used by the journey test for the Retry path.
 
 ## 8. Files I'll touch
-- `index.html`, `src/main.jsx`, `src/App.jsx`
+- `index.html`
+- `src/main.jsx`
+- `src/App.jsx`
 - `src/styles/**` (tokens, base, layout)
 - `src/api/**` (client, endpoints, mock data)
 - `src/components/**` (TopBar, NavBar, Hero, FeaturedProducts, LatestProducts, Services, shared pieces)
 - `src/assets/**` (copied from `design/figma/home-page/assets/`)
-- `package.json`, `package-lock.json` (`@fontsource/josefin-sans`, `@fontsource/lato`)
+- `src/hooks/**` (added during the build: `useApi` loading/error hook shared by every section)
+- `src/utils/**` (added during the build: `formatPrice`)
+- `package.json`
+- `package-lock.json` (`@fontsource/josefin-sans`, `@fontsource/lato`)
 - `.env.example` (`VITE_API_BASE_URL=`)
-- `e2e/web/home.journey.spec.ts` (new); delete `e2e/web/counter.journey.spec.ts`
-- `docs/journeys/home.md` (new); delete `docs/journeys/counter.md`; `docs/INDEX.md`; `docs/components.md` (regenerated)
-- `docs/decisions/0001-home-page-replaces-counter.md`, `docs/decisions/0002-mock-api-layer.md`
-- `docs/plans/home-page.md`, `.phoneship/active-plan`
+- `e2e/web/home.journey.spec.ts` (new)
+- `e2e/web/counter.journey.spec.ts` (deleted)
+- `docs/journeys/home.md` (new)
+- `docs/journeys/counter.md` (deleted)
+- `docs/INDEX.md`
+- `docs/components.md` (regenerated)
+- `docs/decisions/0001-home-page-replaces-counter.md`
+- `docs/decisions/0002-mock-api-layer.md`
+- `docs/plans/home-page.md`
+- `.phoneship/active-plan`
+- `api/home-page-apis.md` (the API doc you sent)
 
 ## 9. Proof plan
 Web: `e2e/web/home.journey.spec.ts` on the phone project (Pixel 7):
