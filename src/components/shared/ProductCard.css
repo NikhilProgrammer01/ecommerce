@@ -61,7 +61,7 @@
   width: 100%;
   max-width: 270px;
   margin: 0 auto;
-  background: var(--white);
+  background: var(--surface);
   box-shadow: var(--shadow-card);
   transition: background-color 0.2s;
 }
@@ -252,12 +252,12 @@
   font-family: var(--font-heading);
   font-weight: 600;
   font-size: 14px;
-  color: var(--bg-shade);
+  color: #eeeffb; /* Figma: Sale text on the pink badge, same in both themes */
 }
 
 .product-card--latest:hover .product-card__media,
 .product-card--latest:focus-within .product-card__media {
-  background: var(--white);
+  background: var(--photo-bg-latest-hover);
 }
 
 .product-card--latest:hover .product-card__sale,
@@ -298,7 +298,7 @@
   width: 100%;
   max-width: 154px;
   height: 2px;
-  background: var(--bg-shade);
+  background: var(--line);
 }
 
 .product-card__prices {

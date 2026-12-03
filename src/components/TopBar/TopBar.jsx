@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { getAnnouncementBar, getCartSummary } from '../../api/endpoints.js';
 import { useApi } from '../../hooks/useApi.js';
+import { ThemeToggle } from '../ThemeToggle/ThemeToggle.jsx';
 import envelopeIcon from '../../assets/topbar-envelope.svg';
 import phoneIcon from '../../assets/topbar-phone.svg';
 import userIcon from '../../assets/topbar-user.svg';
@@ -109,6 +110,10 @@ export function TopBar() {
             </div>
           </>
         )}
+        {/* Always shown, even while the top bar data loads or fails. */}
+        <div className="topbar__theme">
+          <ThemeToggle />
+        </div>
       </div>
     </div>
   );

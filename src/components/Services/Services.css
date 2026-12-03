@@ -20,7 +20,7 @@
   align-items: center;
   min-height: 320px;
   padding: 56px 26px 32px;
-  background: var(--white);
+  background: var(--surface);
   box-shadow: var(--shadow);
   text-align: center;
 }
