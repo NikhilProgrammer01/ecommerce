@@ -1,0 +1,44 @@
+/* Figma tokens (design/figma/home-page/spec.md). */
+:root {
+  --violet: #7e33e0;
+  --white: #ffffff;
+  --pink: #fb2e86;
+  --pink-light: #febad7;
+  --sub-text: #8a8fb9;
+  --bg-shade: #eeeffb;
+  --section-hover: #2f1ac4;
+  --text: #151875;
+  --heading: #1a0b5b;
+  --nav-text: #0d0e43;
+  --topbar-text: #f1f1f1;
+  --hero-bg: #f2f0ff;
+  --card-image-bg: #f6f7fb;
+  --card-image-bg-hover: #f7f7f7;
+  --green: #08d15f;
+  --price-cut: #fb2448;
+  --border: #e7e6ef;
+  --service-text: rgba(26, 11, 91, 0.3);
+
+  --shadow: 0 8px 40px rgba(49, 32, 138, 0.05);
+  --shadow-card: 0 0 25px rgba(0, 0, 0, 0.1);
+
+  --font-heading: 'Josefin Sans', system-ui, sans-serif;
+  --font-body: 'Lato', system-ui, sans-serif;
+
+  --container: 1170px;
+  --gutter: 24px;
+  --section-gap: 120px;
+}
+
+@media (max-width: 1024px) {
+  :root {
+    --section-gap: 88px;
+  }
+}
+
+@media (max-width: 640px) {
+  :root {
+    --gutter: 16px;
+    --section-gap: 56px;
+  }
+}

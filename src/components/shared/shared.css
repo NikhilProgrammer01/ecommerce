@@ -1,0 +1,119 @@
+.section-heading {
+  margin: 0 0 48px;
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: 42px;
+  line-height: 1.2;
+  color: var(--heading);
+  text-align: center;
+}
+
+@media (max-width: 640px) {
+  .section-heading {
+    margin-bottom: 28px;
+    font-size: 28px;
+  }
+}
+
+/* Loading / error */
+.section-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  padding: 24px;
+  text-align: center;
+}
+
+.section-state--loading {
+  background: linear-gradient(90deg, var(--bg-shade) 25%, #f6f7fb 50%, var(--bg-shade) 75%);
+  background-size: 200% 100%;
+  animation: section-shimmer 1.2s linear infinite;
+  border-radius: 4px;
+}
+
+@keyframes section-shimmer {
+  to {
+    background-position: -200% 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .section-state--loading {
+    animation: none;
+  }
+}
+
+.section-state--error {
+  background: #fff4f8;
+  border: 1px solid var(--pink-light);
+  border-radius: 4px;
+  color: var(--text);
+}
+
+.section-state--error p {
+  margin: 0;
+}
+
+.section-state__retry {
+  padding: 10px 24px;
+  border: 0;
+  border-radius: 2px;
+  background: var(--pink);
+  color: var(--white);
+  font-family: var(--font-heading);
+  font-weight: 600;
+  font-size: 16px;
+}
+
+/* Pager dots */
+.slider-dots {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.slider-dots--pill {
+  gap: 6px;
+}
+
+.slider-dots--pill .slider-dots__dot {
+  width: 16px;
+  height: 4px;
+  border-radius: 10px;
+  background: var(--pink-light);
+}
+
+.slider-dots--pill .slider-dots__dot.is-active {
+  width: 24px;
+  background: var(--pink);
+}
+
+.slider-dots--diamond {
+  gap: 16px;
+}
+
+.slider-dots--diamond .slider-dots__dot {
+  width: 10px;
+  height: 10px;
+  padding: 0;
+  border: 1px solid var(--pink);
+  background: transparent;
+  transform: rotate(-45deg);
+}
+
+.slider-dots--diamond .slider-dots__dot.is-active {
+  background: var(--pink);
+}
+
+/* Bigger touch target without changing the look. */
+.slider-dots--diamond button.slider-dots__dot {
+  position: relative;
+}
+
+.slider-dots--diamond button.slider-dots__dot::after {
+  content: '';
+  position: absolute;
+  inset: -12px;
+}

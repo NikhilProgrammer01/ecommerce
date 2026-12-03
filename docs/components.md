@@ -5,4 +5,14 @@ Search this list before creating a new component.
 
 | Name | File | Purpose (first doc comment) |
 |---|---|---|
-| (none found) | | Set `paths.components` in phoneship.config.json |
+| FeaturedProducts | `src/components/FeaturedProducts/FeaturedProducts.jsx` | Section 4 — Featured Products: 4 cards (Figma 79:1593, 77:548, pager 79:1592). |
+| Hero | `src/components/Hero/Hero.jsx` | Section 3 — hero / promotional slider (Figma 64:676). |
+| LatestProducts | `src/components/LatestProducts/LatestProducts.jsx` | Section 5 — Latest Products with tabs (Figma 79:1595, tabs 79:1619, cards 102:12420). |
+| NavBar | `src/components/NavBar/NavBar.jsx` | Section 2 — navigation bar: logo, menu, search (Figma 79:1399). |
+| SearchBox | `src/components/NavBar/SearchBox.jsx` | Nav search box with typeahead from GET /search/suggestions. |
+| Services | `src/components/Services/Services.jsx` | Section 6 — What Shopex Offer: 4 service cards (Figma 79:1596, 79:1154). |
+| TopBar | `src/components/TopBar/TopBar.jsx` | Section 1 — top announcement bar (Figma 79:1232). |
+| ProductCard | `src/components/shared/ProductCard.jsx` | Product card. `variant="featured"` (Featured Products) or `"latest"` (Latest Products). |
+| SectionHeading | `src/components/shared/SectionHeading.jsx` | Centred section title (Figma "caption title": Josefin Sans 700 42, #1A0B5B). |
+| SectionState | `src/components/shared/SectionState.jsx` | Loading placeholder or error message with Retry for a section. |
+| SliderDots | `src/components/shared/SliderDots.jsx` | Pager dots. `shape="diamond"` (hero) or `"pill"` (product rows). |

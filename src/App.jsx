@@ -1,19 +1,24 @@
-import { useState } from 'react'
+import { TopBar } from './components/TopBar/TopBar.jsx';
+import { NavBar } from './components/NavBar/NavBar.jsx';
+import { Hero } from './components/Hero/Hero.jsx';
+import { FeaturedProducts } from './components/FeaturedProducts/FeaturedProducts.jsx';
+import { LatestProducts } from './components/LatestProducts/LatestProducts.jsx';
+import { Services } from './components/Services/Services.jsx';
 
+/** Home page, sections 1–6 (docs/plans/home-page.md). Sections 7–15 come in the next PR. */
 function App() {
-  const [count, setCount] = useState(0)
-
   return (
-    <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', minHeight: '100vh', fontFamily: 'sans-serif' }}>
-      <button
-        onClick={() => setCount((c) => c + 1)}
-        style={{ padding: '12px 24px', fontSize: '16px', cursor: 'pointer' }}
-      >
-        Click me
-      </button>
-      <p>Count: {count}</p>
-    </div>
-  )
+    <>
+      <TopBar />
+      <NavBar />
+      <main>
+        <Hero />
+        <FeaturedProducts />
+        <LatestProducts />
+        <Services />
+      </main>
+    </>
+  );
 }
 
-export default App
+export default App;
