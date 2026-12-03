@@ -1,0 +1,110 @@
+# PhoneShip: re-walk every journey on main each night. Opens an issue if anything broke.
+name: phoneship-nightly
+
+on:
+  schedule:
+    - cron: "30 20 * * *"   # 20:30 UTC = 02:00 IST. Change to your night.
+  workflow_dispatch: {}
+
+permissions:
+  contents: read
+  issues: write
+
+env:
+  # EDIT: secrets — the same ones as in phoneship-verify.yml
+  # API_BASE_URL: ${{ secrets.STAGING_API_URL }}
+  DUMMY: "0"
+
+jobs:
+  config:
+    runs-on: ubuntu-latest
+    outputs:
+      node: ${{ steps.c.outputs.node }}
+      web: ${{ steps.c.outputs.web }}
+      android: ${{ steps.c.outputs.android }}
+      android_api: ${{ steps.c.outputs.android_api }}
+      java: ${{ steps.c.outputs.java }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: c
+        run: node scripts/phoneship/config-outputs.mjs >> "$GITHUB_OUTPUT"
+
+  web:
+    needs: config
+    if: needs.config.outputs.web == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ needs.config.outputs.node }}
+      - run: node scripts/phoneship/run.mjs install
+      - run: npx playwright install --with-deps chromium
+      - run: node scripts/phoneship/run.mjs web.build
+      - run: node scripts/phoneship/run.mjs web.e2e
+        env:
+          PHONESHIP_OUT: ${{ github.workspace }}/evidence/nightly/web
+      - if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: nightly-web
+          path: evidence/
+          retention-days: 7
+
+  android:
+    needs: config
+    if: needs.config.outputs.android == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ needs.config.outputs.node }}
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: ${{ needs.config.outputs.java }}
+      - uses: gradle/actions/setup-gradle@v4
+      - run: node scripts/phoneship/run.mjs install
+      - run: node scripts/phoneship/run.mjs android.build
+      - run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+      - run: |
+          curl -fsSL "https://get.maestro.mobile.dev" | bash
+          echo "$HOME/.maestro/bin" >> "$GITHUB_PATH"
+      - uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: ${{ needs.config.outputs.android_api }}
+          arch: x86_64
+          target: google_apis
+          disable-animations: true
+          script: bash scripts/phoneship/android-run.sh evidence/nightly/android
+      - if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: nightly-android
+          path: evidence/
+          retention-days: 7
+
+  report:
+    needs: [web, android]
+    if: always() && (needs.web.result == 'failure' || needs.android.result == 'failure')
+    runs-on: ubuntu-latest
+    steps:
+      - name: Open (or update) the nightly issue
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          gh label create phoneship-nightly --repo "$GITHUB_REPOSITORY" --color B60205 --description "Nightly journey failure" 2>/dev/null || true
+          existing=$(gh issue list --repo "$GITHUB_REPOSITORY" --label phoneship-nightly --state open --json number --jq '.[0].number')
+          body="Nightly journeys failed on main ($(date -u +%F)). Web: ${{ needs.web.result }}, Android: ${{ needs.android.result }}. Run: $RUN_URL"
+          if [ -n "$existing" ]; then
+            gh issue comment "$existing" --repo "$GITHUB_REPOSITORY" --body "$body"
+          else
+            gh issue create --repo "$GITHUB_REPOSITORY" --title "Nightly journeys failed" --label phoneship-nightly --body "$body"
+          fi

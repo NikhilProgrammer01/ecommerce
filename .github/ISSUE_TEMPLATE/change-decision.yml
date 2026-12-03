@@ -1,0 +1,26 @@
+name: Changed decision
+description: Something that worked one way should now work another way
+labels: [decision-change]
+body:
+  - type: textarea
+    id: old
+    attributes:
+      label: How it works today (or which decision, e.g. 0007)
+    validations:
+      required: true
+  - type: textarea
+    id: new
+    attributes:
+      label: How it should work now
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: Why the change? (this becomes the decision record)
+    validations:
+      required: true
+  - type: input
+    id: who
+    attributes:
+      label: Who asked, and from when
