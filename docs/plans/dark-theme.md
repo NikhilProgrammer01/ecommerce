@@ -2,7 +2,7 @@
 id: dark-theme
 task: Spoken request — "on top header add switch of dark theme for making website dark"
 branch: feat/dark-theme
-status: draft
+status: approved
 unlocks: []
 supersedes: []
 ---
@@ -36,7 +36,7 @@ New: `ThemeToggle` component, `useTheme` hook, a tiny inline script in `index.ht
 None. Light theme stays the default look from Figma.
 
 ## 7. Assumptions + questions
-Questions (block the build):
+Questions — **answered: the human chose the recommended option for all three** (palette below, light photo boxes, follow the device then remember):
 1. **Dark colours.** Figma has no dark version. OK to use this palette, built from the existing tokens? **(recommended)**
    - page background `#0D0E2B` (very dark navy), cards / nav / search `#161838`, hero `#1C1A3D`
    - headings and text `#EEEFFB`, secondary text `#8A8FB9` (same as now), borders `#2A2C55`
@@ -47,6 +47,7 @@ Questions (block the build):
 
 Assumptions:
 - Switch sits at the right end of the top bar, after the cart: a small toggle with sun/moon icon. Desktop shows "Dark" label; phone shows icon only. It's a real switch (`role="switch"`, `aria-checked`), keyboard and screen-reader friendly.
+- The sun/moon icons are simple inline SVGs drawn for this (Figma has no theme switch).
 - Choice saved in `localStorage` (`theme` = `dark` | `light`); no API (none exists for it).
 - Smooth colour change (0.2s), turned off for users who prefer reduced motion.
 - The purple top bar and pink buttons stay as they are in both themes (brand colours).
